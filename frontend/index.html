@@ -5,18 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d19">
-    <meta name="description" content="A modern calculator powered by the actual Lex and Yacc C engine.">
-    <title>LexYacc Calculator</title>
+    <meta name="description" content="Advanced Scientific Calculator powered by Lex, Yacc and C.">
+    <title>LexYacc Scientific Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-shell">
+
         <aside class="sidebar">
             <div class="brand">
                 <div class="brand-icon">L</div>
                 <div>
                     <h2>LexYacc</h2>
-                    <span>CALCULATOR SYSTEM</span>
+                    <span>SCIENTIFIC SYSTEM</span>
                 </div>
             </div>
 
@@ -39,10 +40,11 @@
         </aside>
 
         <main class="main-content">
+
             <header class="topbar">
                 <div>
-                    <span class="eyebrow">CALCULATION WORKSPACE</span>
-                    <h1>Calculator</h1>
+                    <span class="eyebrow">ADVANCED CALCULATION WORKSPACE</span>
+                    <h1>Scientific Calculator</h1>
                 </div>
                 <div class="connection">
                     <span class="status-dot"></span>
@@ -51,66 +53,104 @@
             </header>
 
             <section class="calculator-layout">
+
                 <div class="calculator-panel">
+
                     <div class="panel-heading">
                         <div>
                             <span class="eyebrow">LEX & YACC ENGINE</span>
-                            <h2>Expression Calculator</h2>
+                            <h2>Scientific Console</h2>
                         </div>
                         <span class="engine-tag">C / FLEX / BISON</span>
                     </div>
 
                     <div class="display">
-                        <label for="expression">EXPRESSION</label>
-                        <input id="expression" type="text"
-                               placeholder="Enter an expression..."
-                               autocomplete="off" spellcheck="false">
+                        <div class="display-top">
+                            <label for="expression">EXPRESSION</label>
+                            <div class="angle-switch">
+                                <button type="button" id="mode-deg" class="mode-btn active" data-mode="DEG">DEG</button>
+                                <button type="button" id="mode-rad" class="mode-btn" data-mode="RAD">RAD</button>
+                            </div>
+                        </div>
+
+                        <input
+                            id="expression"
+                            type="text"
+                            placeholder="Enter a scientific expression..."
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+
                         <div class="result-area">
-                            <span>RESULT</span>
+                            <span>CALCULATED RESULT</span>
                             <strong id="result">0.00</strong>
                         </div>
                     </div>
 
-                    <div class="keypad" id="keypad">
+                    <div class="keypad scientific-keypad" id="keypad">
+
                         <button class="key utility" data-action="clear">AC</button>
-                        <button class="key utility" data-value="(">(</button>
-                        <button class="key utility" data-value=")">)</button>
-                        <button class="key operator" data-value="/">÷</button>
+                        <button class="key utility" data-action="backspace">⌫</button>
+                        <button class="key scientific" data-value="(">(</button>
+                        <button class="key scientific" data-value=")">)</button>
+                        <button class="key scientific" data-value="pi">π</button>
+                        <button class="key scientific" data-value="e">e</button>
+
+                        <button class="key scientific" data-value="sin(">sin</button>
+                        <button class="key scientific" data-value="cos(">cos</button>
+                        <button class="key scientific" data-value="tan(">tan</button>
+                        <button class="key scientific" data-value="asin(">sin⁻¹</button>
+                        <button class="key scientific" data-value="acos(">cos⁻¹</button>
+                        <button class="key scientific" data-value="atan(">tan⁻¹</button>
+
+                        <button class="key scientific" data-value="log(">log</button>
+                        <button class="key scientific" data-value="ln(">ln</button>
+                        <button class="key scientific" data-value="sqrt(">√</button>
+                        <button class="key scientific" data-value="abs(">abs</button>
+                        <button class="key scientific" data-value="^">xʸ</button>
+                        <button class="key scientific" data-value="^2">x²</button>
 
                         <button class="key" data-value="7">7</button>
                         <button class="key" data-value="8">8</button>
                         <button class="key" data-value="9">9</button>
-                        <button class="key operator" data-value="*">×</button>
+                        <button class="key operator" data-value="/">÷</button>
+                        <button class="key scientific" data-value="!">x!</button>
+                        <button class="key scientific" data-value="1/(">1/x</button>
 
                         <button class="key" data-value="4">4</button>
                         <button class="key" data-value="5">5</button>
                         <button class="key" data-value="6">6</button>
-                        <button class="key operator" data-value="-">−</button>
+                        <button class="key operator" data-value="*">×</button>
+                        <button class="key scientific" data-value="-">±</button>
+                        <button class="key scientific" data-value="^0.5">√x</button>
 
                         <button class="key" data-value="1">1</button>
                         <button class="key" data-value="2">2</button>
                         <button class="key" data-value="3">3</button>
+                        <button class="key operator" data-value="-">−</button>
+                        <button class="key utility" data-value=".">.</button>
                         <button class="key operator" data-value="+">+</button>
 
-                        <button class="key utility" data-action="backspace">⌫</button>
-                        <button class="key" data-value="0">0</button>
-                        <button class="key" data-value=".">.</button>
-                        <button class="key equals" data-action="calculate">=</button>
+                        <button class="key zero-key" data-value="0">0</button>
+                        <button class="key equals" data-action="calculate">CALCULATE =</button>
+
                     </div>
 
                     <p class="keyboard-hint">
-                        Press Enter to calculate · Esc to clear
+                        Enter to calculate · Esc to clear · Keyboard supported
                     </p>
+
                 </div>
 
                 <aside class="info-panel">
+
                     <div class="info-card">
                         <span class="eyebrow">ENGINE STATUS</span>
                         <div class="engine-status">
                             <span class="status-dot"></span>
                             <strong>Backend Powered</strong>
                         </div>
-                        <p>Every calculation is processed by the actual Lex & Yacc C engine.</p>
+                        <p>Scientific calculations are processed by the actual C-based Lex & Yacc engine.</p>
                     </div>
 
                     <div class="info-card" id="history">
@@ -122,20 +162,22 @@
                     </div>
 
                     <div class="info-card features-card">
-                        <span class="eyebrow">SUPPORTED OPERATIONS</span>
-                        <p>＋ Addition</p>
-                        <p>− Subtraction</p>
-                        <p>× Multiplication</p>
-                        <p>÷ Division</p>
-                        <p>( ) Parentheses</p>
+                        <span class="eyebrow">SCIENTIFIC FUNCTIONS</span>
+                        <p>sin · cos · tan</p>
+                        <p>asin · acos · atan</p>
+                        <p>log · ln · sqrt</p>
+                        <p>Factorial · Power · Abs</p>
+                        <p>π · e · DEG / RAD</p>
                     </div>
+
                 </aside>
             </section>
 
             <footer>
-                <span>LexYacc Calculator</span>
+                <span>LexYacc Scientific Calculator</span>
                 <span>Powered by C · Flex · Bison</span>
             </footer>
+
         </main>
     </div>
 

@@ -1,5 +1,4 @@
 
-// Actual Lex & Yacc Backend API
 const API_URL = "https://lexyacc-calculator.onrender.com";
 
 const expressionInput = document.getElementById("expression");
@@ -8,17 +7,19 @@ const keypad = document.getElementById("keypad");
 const historyList = document.getElementById("history-list");
 const clearHistoryButton = document.getElementById("clear-history");
 
+const degButton = document.getElementById("mode-deg");
+const radButton = document.getElementById("mode-rad");
+
 let calculationHistory = [];
 let isCalculating = false;
 let justCalculated = false;
+let angleMode = "DEG";
 
-// Add a value to the expression input
 function insertValue(value) {
     if (justCalculated) {
-        if (/[0-9.(]/.test(value)) {
+        if (/^[0-9.(a-z]/i.test(value)) {
             expressionInput.value = "";
         }
-
         justCalculated = false;
     }
 
@@ -26,7 +27,6 @@ function insertValue(value) {
     expressionInput.focus();
 }
 
-// Clear calculator
 function clearCalculator() {
     expressionInput.value = "";
     resultDisplay.textContent = "0.00";
@@ -34,14 +34,18 @@ function clearCalculator() {
     expressionInput.focus();
 }
 
-// Delete last character
 function deleteLastCharacter() {
     expressionInput.value = expressionInput.value.slice(0, -1);
     justCalculated = false;
     expressionInput.focus();
 }
 
-// Display calculation history
+function setAngleMode(mode) {
+    angleMode = mode;
+    degButton.classList.toggle("active", mode === "DEG");
+    radButton.classList.toggle("active", mode === "RAD");
+}
+
 function renderHistory() {
     if (calculationHistory.length === 0) {
         historyList.innerHTML =
@@ -59,7 +63,6 @@ function renderHistory() {
         .join("");
 }
 
-// Prevent HTML injection in history
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -70,7 +73,6 @@ function escapeHTML(value) {
     })[character]);
 }
 
-// Calculate using the real Lex & Yacc C backend
 async function calculate() {
     const expression = expressionInput.value.trim();
 
@@ -85,12 +87,16 @@ async function calculate() {
     resultDisplay.textContent = "Calculating...";
 
     try {
+        const finalExpression = `${angleMode} ${expression}`;
+
         const response = await fetch(`${API_URL}/calculate`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ expression })
+            body: JSON.stringify({
+                expression: finalExpression
+            })
         });
 
         const data = await response.json();
@@ -100,7 +106,6 @@ async function calculate() {
         }
 
         const output = data.output || "No result returned.";
-
         resultDisplay.textContent = output;
 
         if (output.startsWith("Result:")) {
@@ -109,7 +114,7 @@ async function calculate() {
             const result = output.replace("Result:", "").trim();
 
             calculationHistory.unshift({
-                expression,
+                expression: `${expression} [${angleMode}]`,
                 result
             });
 
@@ -128,7 +133,6 @@ async function calculate() {
     }
 }
 
-// Handle calculator button clicks
 keypad.addEventListener("click", event => {
     const button = event.target.closest("button");
 
@@ -148,7 +152,9 @@ keypad.addEventListener("click", event => {
     }
 });
 
-// Keyboard support
+degButton.addEventListener("click", () => setAngleMode("DEG"));
+radButton.addEventListener("click", () => setAngleMode("RAD"));
+
 expressionInput.addEventListener("keydown", event => {
     if (event.key === "Enter") {
         event.preventDefault();
@@ -162,21 +168,19 @@ expressionInput.addEventListener("keydown", event => {
     }
 
     if (justCalculated && event.key.length === 1) {
-        if (/[0-9.(]/.test(event.key)) {
+        if (/[0-9.(a-z]/i.test(event.key)) {
             expressionInput.value = "";
         }
-
         justCalculated = false;
     }
 });
 
-// Clear calculation history
 clearHistoryButton.addEventListener("click", () => {
     calculationHistory = [];
     renderHistory();
 });
 
-// Initial setup
+setAngleMode("DEG");
 renderHistory();
 
-console.log("LexYacc Calculator initialized.");
+console.log("LexYacc Scientific Calculator initialized.");

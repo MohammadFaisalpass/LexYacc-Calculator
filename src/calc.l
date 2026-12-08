@@ -3,7 +3,6 @@
 #include "calc.tab.h"
 #include <stdlib.h>
 #include <stdio.h>
-extern int lexical_error;
 %}
 
 %option noyywrap
@@ -15,16 +14,32 @@ extern int lexical_error;
     return NUMBER;
 }
 
-[ \t]+ ;
-\n return '\n';
+"sin"       return SIN;
+"cos"       return COS;
+"tan"       return TAN;
+"asin"      return ASIN;
+"acos"      return ACOS;
+"atan"      return ATAN;
+"log"       return LOG;
+"ln"        return LN;
+"sqrt"      return SQRT;
+"abs"       return ABS;
+"fact"      return FACT;
 
-[-+*/()] {
-    return yytext[0];
-}
+"pi"        return PI;
+"e"         return E;
+
+[Dd][Ee][Gg] return MODE_DEG;
+[Rr][Aa][Dd] return MODE_RAD;
+
+[ \t\r]+    ;
+\n          return '\n';
+
+[-+*/^()!]   return yytext[0];
 
 . {
-    lexical_error = 1;
     fprintf(stderr, "Lexical Error: Invalid character '%s'\n", yytext);
     return INVALID;
 }
+
 %%
