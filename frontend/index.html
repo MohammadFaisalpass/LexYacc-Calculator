@@ -88,6 +88,14 @@
                         </div>
                     </div>
 
+                    <div class="memory-toolbar" aria-label="Calculator memory controls">
+                        <button type="button" class="memory-btn" data-memory="mc" title="Clear memory">MC</button>
+                        <button type="button" class="memory-btn" data-memory="mr" title="Recall memory">MR</button>
+                        <button type="button" class="memory-btn" data-memory="m-plus" title="Add displayed result to memory">M+</button>
+                        <button type="button" class="memory-btn" data-memory="m-minus" title="Subtract displayed result from memory">M−</button>
+                        <button type="button" class="memory-btn" data-memory="ans" title="Insert previous answer">Ans</button>
+                    </div>
+
                     <div class="keypad scientific-keypad" id="keypad">
 
                         <button class="key utility" data-action="clear">AC</button>
@@ -159,7 +167,10 @@
                         <div id="history-list" class="history-list">
                             <p class="empty-history">Your calculations will appear here.</p>
                         </div>
-                        <button id="clear-history" class="clear-history">Clear history</button>
+                        <div class="history-actions">
+                            <button id="export-history" class="clear-history">Export CSV</button>
+                            <button id="clear-history" class="clear-history">Clear history</button>
+                        </div>
                     </div>
 
                     <div class="info-card features-card">
