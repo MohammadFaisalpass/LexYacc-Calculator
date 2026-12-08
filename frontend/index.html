@@ -26,6 +26,7 @@
                 <a class="nav-item active" href="#">⌘ <span>Calculator</span></a>
                 <a class="nav-item" href="#history">◷ <span>History</span></a>
                 <a class="nav-item" href="#tools">▦ <span>Smart Tools</span></a>
+                <a class="nav-item" href="#advanced-tools">∑ <span>Advanced Tools</span></a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -267,6 +268,62 @@
                 </div>
             </section>
 
+
+            <section class="tools-section advanced-section" id="advanced-tools">
+                <div class="tools-heading">
+                    <div><span class="eyebrow">MATHEMATICS & SCIENCE LAB</span><h2>Advanced Tools</h2></div>
+                    <span class="tools-count">4 ADVANCED MODULES</span>
+                </div>
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">Σ</span><div><h3>Statistics Calculator</h3><p>Descriptive statistics for a data set</p></div></div>
+                        <div class="tool-fields">
+                            <label>Numbers (comma, space or newline separated)
+                                <textarea id="stats-values" rows="4" placeholder="12, 15, 18, 18, 22, 25"></textarea>
+                            </label>
+                        </div>
+                        <button class="tool-button" id="stats-calculate">Analyze Data</button>
+                        <div class="tool-result advanced-result" id="stats-result" aria-live="polite">Enter at least one valid number.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">x²</span><div><h3>Equation Solver</h3><p>Linear and quadratic equations: ax² + bx + c = 0</p></div></div>
+                        <div class="tool-fields three-cols">
+                            <label>Coefficient a<input id="equation-a" type="number" step="any" value="1"></label>
+                            <label>Coefficient b<input id="equation-b" type="number" step="any" value="-5"></label>
+                            <label>Coefficient c<input id="equation-c" type="number" step="any" value="6"></label>
+                        </div>
+                        <button class="tool-button" id="equation-solve">Solve Equation</button>
+                        <div class="tool-result advanced-result" id="equation-result" aria-live="polite">Enter coefficients to solve the equation.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">01</span><div><h3>Number System Converter</h3><p>Convert integers between common bases</p></div></div>
+                        <div class="tool-fields">
+                            <label>Value<input id="base-value" type="text" value="255" placeholder="Enter an integer"></label>
+                            <div class="two-cols">
+                                <label>From<select id="base-from"><option value="10">Decimal</option><option value="2">Binary</option><option value="8">Octal</option><option value="16">Hexadecimal</option></select></label>
+                                <label>To<select id="base-to"><option value="2">Binary</option><option value="10">Decimal</option><option value="8">Octal</option><option value="16">Hexadecimal</option></select></label>
+                            </div>
+                        </div>
+                        <button class="tool-button" id="base-convert">Convert Number</button>
+                        <div class="tool-result advanced-result" id="base-result" aria-live="polite">Converted value will appear here.</div>
+                    </article>
+                    <article class="tool-card constants-card">
+                        <div class="tool-title"><span class="tool-icon">c</span><div><h3>Scientific Constants</h3><p>CODATA / defined physical constants</p></div></div>
+                        <div class="constant-list">
+                            <button type="button" class="constant-row" data-constant="3.141592653589793"><span><strong>π</strong><small>Pi</small></span><code>3.141592653589793</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="2.718281828459045"><span><strong>e</strong><small>Euler's number</small></span><code>2.718281828459045</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="299792458"><span><strong>c</strong><small>Speed of light (m/s)</small></span><code>299792458</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="6.67430e-11"><span><strong>G</strong><small>Gravitational constant</small></span><code>6.67430e-11</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="6.62607015e-34"><span><strong>h</strong><small>Planck constant (J·s)</small></span><code>6.62607015e-34</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="6.02214076e23"><span><strong>Nₐ</strong><small>Avogadro constant (mol⁻¹)</small></span><code>6.02214076e23</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="1.602176634e-19"><span><strong>e</strong><small>Elementary charge (C)</small></span><code>1.602176634e-19</code><em>Insert</em></button>
+                            <button type="button" class="constant-row" data-constant="1.380649e-23"><span><strong>kB</strong><small>Boltzmann constant (J/K)</small></span><code>1.380649e-23</code><em>Insert</em></button>
+                        </div>
+                        <p class="tool-note">Select a row to insert its numeric value into the scientific expression.</p>
+                    </article>
+                </div>
+            </section>
+
 <footer>
                 <span>LexYacc Scientific Calculator</span>
                 <span>Powered by C · Flex · Bison</span>
@@ -277,5 +334,6 @@
 
     <script src="script.js"></script>
     <script src="tools.js"></script>
+    <script src="advanced-tools.js"></script>
 </body>
 </html>
