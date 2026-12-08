@@ -138,7 +138,40 @@
         setMessage("finance-result", `You save ${money(savings)} · Final price: ${money(finalPrice)}`);
     }
 
-    $("bmi-calculate").addEventListener("click", calculateBMI);
+    function calculateBMR() {
+        const weight = Number($("bmr-weight").value);
+        const height = Number($("bmr-height").value);
+        const age = Number($("bmr-age").value);
+        const activity = Number($("bmr-activity").value);
+        if (!validPositive(weight) || !validPositive(height) || !Number.isInteger(age) || age < 18 || age > 100 || height < 50 || height > 270 || weight > 500) {
+            return setMessage("bmr-result", "For this adult estimate, enter valid weight, height and age (18–100).", true);
+        }
+        // Mifflin–St Jeor resting energy estimate.
+        const base = 10 * weight + 6.25 * height - 5 * age;
+        const bmr = base + ($("bmr-sex").value === "male" ? 5 : -161);
+        const maintenance = bmr * activity;
+        setMessage("bmr-result", `BMR: ${format(bmr, 0)} kcal/day · Estimated maintenance: ${format(maintenance, 0)} kcal/day`);
+    }
+
+    function calculateEMI() {
+        const principal = Number($("emi-principal").value);
+        const annualRate = Number($("emi-rate").value);
+        const years = Number($("emi-years").value);
+        if (!validPositive(principal) || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100 || !validPositive(years) || years > 100) {
+            return setMessage("emi-result", "Enter a positive loan amount, rate from 0–100% and term up to 100 years.", true);
+        }
+        const months = Math.round(years * 12);
+        const monthlyRate = annualRate / 1200;
+        const emi = monthlyRate === 0
+            ? principal / months
+            : principal * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+        const total = emi * months;
+        const interest = total - principal;
+        const money = (amount) => "৳" + format(amount, 2);
+        setMessage("emi-result", `Monthly EMI: ${money(emi)} · Total interest: ${money(interest)} · Total repayment: ${money(total)}`);
+    }
+
+    $("bmi-calculate").addEventListener("click", calculateBMI);\n    $("bmr-calculate").addEventListener("click", calculateBMR);\n    $("emi-calculate").addEventListener("click", calculateEMI);
     $("convert-category").addEventListener("change", populateUnits);
     ["convert-from", "convert-to", "convert-value"].forEach((id) => $(id).addEventListener("input", convertUnits));
     $("age-calculate").addEventListener("click", calculateAge);
