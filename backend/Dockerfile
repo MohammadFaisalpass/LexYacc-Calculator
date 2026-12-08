@@ -3,9 +3,8 @@
 FROM debian:bookworm-slim AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc flex bison make \
+    gcc libc6-dev flex bison make \
     && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /build
 
 COPY Makefile ./
