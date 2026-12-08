@@ -770,3 +770,39 @@ footer {
     .memory-toolbar { gap: 5px; }
     .memory-btn { min-height: 32px; font-size: 9px; }
 }
+
+/* Advanced mathematics tools */
+.advanced-section { margin-top: 22px; }
+.tool-fields textarea {
+    width: 100%;
+    min-height: 96px;
+    resize: vertical;
+    padding: 11px;
+    color: #e8f1fc;
+    outline: none;
+    border: 1px solid rgba(140,160,190,.18);
+    border-radius: 7px;
+    background: #101e32;
+    font: 12px/1.6 'Inter', sans-serif;
+}
+.tool-fields textarea:focus { border-color: rgba(56,217,245,.65); }
+.three-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.advanced-result { display:block; white-space:normal; }
+.advanced-result strong { color:#eaf5ff; }
+.constant-list { display:grid; gap:6px; }
+.constant-row {
+    display:grid; grid-template-columns:minmax(100px,1fr) auto auto; align-items:center; gap:9px;
+    width:100%; padding:9px 10px; text-align:left; color:#dce9f8;
+    border:1px solid var(--border); border-radius:7px; background:rgba(16,30,50,.8);
+}
+.constant-row:hover { border-color:rgba(56,217,245,.5); background:rgba(56,217,245,.07); }
+.constant-row span { display:grid; gap:2px; }
+.constant-row strong { color:var(--cyan); font-size:12px; }
+.constant-row small { color:var(--muted); font-size:9px; }
+.constant-row code { color:#aebfd5; font-size:9px; overflow-wrap:anywhere; text-align:right; }
+.constant-row em { color:#6e9cff; font-size:9px; font-style:normal; font-weight:700; }
+@media(max-width:520px) {
+    .three-cols { grid-template-columns:1fr; }
+    .constant-row { grid-template-columns:minmax(90px,1fr) minmax(0,1.2fr) auto; }
+    .constant-row code { font-size:8px; }
+}
