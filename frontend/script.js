@@ -58,20 +58,17 @@ function insertValue(value) {
         justCalculated = false;
     }
     expressionInput.value += value;
-    expressionInput.focus();
 }
 
 function clearCalculator() {
     expressionInput.value = "";
     resultDisplay.textContent = "0.00";
     justCalculated = false;
-    expressionInput.focus();
 }
 
 function deleteLastCharacter() {
     expressionInput.value = expressionInput.value.slice(0, -1);
     justCalculated = false;
-    expressionInput.focus();
 }
 
 function setAngleMode(mode) {
@@ -214,6 +211,8 @@ async function calculate() {
 keypad.addEventListener("click", event => {
     const button = event.target.closest("button");
     if (!button || isCalculating) return;
+    // Tapping the on-screen keypad should not reopen the mobile OS keyboard.
+    if (document.activeElement === expressionInput) expressionInput.blur();
     const value = button.dataset.value;
     const action = button.dataset.action;
     if (value !== undefined) insertValue(value);
