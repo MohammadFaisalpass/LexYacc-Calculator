@@ -27,6 +27,7 @@
                 <a class="nav-item" href="#history">◷ <span>History</span></a>
                 <a class="nav-item" href="#tools">▦ <span>Smart Tools</span></a>
                 <a class="nav-item" href="#advanced-tools">∑ <span>Advanced Tools</span></a>
+                <a class="nav-item" href="#engineering-tools">▦ <span>Engineering Lab</span></a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -324,6 +325,67 @@
                 </div>
             </section>
 
+
+            <section class="tools-section advanced-section" id="engineering-tools">
+                <div class="tools-heading">
+                    <div><span class="eyebrow">ENGINEERING & HIGHER MATHEMATICS</span><h2>Engineering Lab</h2></div>
+                    <span class="tools-count">3 NEW MODULES</span>
+                </div>
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">▦</span><div><h3>Matrix Calculator</h3><p>Matrix operations up to 5 × 5</p></div></div>
+                        <div class="tool-fields matrix-fields">
+                            <label>Matrix A <textarea id="matrix-a" rows="3" placeholder="1, 2&#10;3, 4">1, 2
+3, 4</textarea></label>
+                            <label>Matrix B <textarea id="matrix-b" rows="3" placeholder="5, 6&#10;7, 8">5, 6
+7, 8</textarea></label>
+                            <label>Operation<select id="matrix-operation">
+                                <option value="add">A + B (Addition)</option>
+                                <option value="subtract">A − B (Subtraction)</option>
+                                <option value="multiply">A × B (Multiplication)</option>
+                                <option value="determinant">Determinant of A</option>
+                                <option value="inverse">Inverse of A</option>
+                                <option value="transpose">Transpose of A</option>
+                            </select></label>
+                        </div>
+                        <button class="tool-button" id="matrix-calculate">Calculate Matrix</button>
+                        <pre class="tool-result advanced-result matrix-result" id="matrix-result" aria-live="polite">Enter matrix values, one row per line.</pre>
+                        <p class="tool-note">Use commas or spaces between values and new lines between rows. Matrices are limited to 5 × 5.</p>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">a+bi</span><div><h3>Complex Number Calculator</h3><p>Arithmetic with real and imaginary parts</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Real part (A)<input id="complex-ar" type="number" step="any" value="3"></label>
+                            <label>Imaginary part (A)<input id="complex-ai" type="number" step="any" value="2"></label>
+                            <label>Real part (B)<input id="complex-br" type="number" step="any" value="1"></label>
+                            <label>Imaginary part (B)<input id="complex-bi" type="number" step="any" value="4"></label>
+                            <label>Operation<select id="complex-operation">
+                                <option value="add">Addition (A + B)</option>
+                                <option value="subtract">Subtraction (A − B)</option>
+                                <option value="multiply">Multiplication (A × B)</option>
+                                <option value="divide">Division (A ÷ B)</option>
+                                <option value="conjugate">Conjugate of A</option>
+                                <option value="modulus">Modulus of A</option>
+                            </select></label>
+                        </div>
+                        <button class="tool-button" id="complex-calculate">Calculate Complex</button>
+                        <div class="tool-result advanced-result" id="complex-result" aria-live="polite">Result will appear here.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">ƒ(x)</span><div><h3>Polynomial Solver</h3><p>Find roots of linear, quadratic and cubic polynomials</p></div></div>
+                        <div class="tool-fields four-cols">
+                            <label>x³ coefficient (a)<input id="poly-a" type="number" step="any" value="1"></label>
+                            <label>x² coefficient (b)<input id="poly-b" type="number" step="any" value="-6"></label>
+                            <label>x coefficient (c)<input id="poly-c" type="number" step="any" value="11"></label>
+                            <label>Constant (d)<input id="poly-d" type="number" step="any" value="-6"></label>
+                        </div>
+                        <button class="tool-button" id="polynomial-solve">Find Polynomial Roots</button>
+                        <div class="tool-result advanced-result" id="polynomial-result" aria-live="polite">Enter coefficients for ax³ + bx² + cx + d = 0.</div>
+                        <p class="tool-note">Supports degree 1–3, including complex roots. Numerical solver uses iterative approximation.</p>
+                    </article>
+                </div>
+            </section>
+
 <footer>
                 <span>LexYacc Scientific Calculator</span>
                 <span>Powered by C · Flex · Bison</span>
@@ -335,5 +397,6 @@
     <script src="script.js"></script>
     <script src="tools.js"></script>
     <script src="advanced-tools.js"></script>
+    <script src="engineering-tools.js"></script>
 </body>
 </html>
