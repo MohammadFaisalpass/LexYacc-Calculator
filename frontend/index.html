@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <meta name="description" content="A modern calculator powered by the actual Lex and Yacc C engine.">
+    <title>LexYacc Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">L</div>
+                <div>
+                    <h2>LexYacc</h2>
+                    <span>CALCULATOR SYSTEM</span>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+            <nav>
+                <a class="nav-item active" href="#">⌘ <span>Calculator</span></a>
+                <a class="nav-item" href="#history">◷ <span>History</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="engine-card">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>C Engine</strong>
+                        <small>Lex & Yacc powered</small>
+                    </div>
+                </div>
+                <p>UNIVERSITY PROJECT · 2026</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">CALCULATION WORKSPACE</span>
+                    <h1>Calculator</h1>
+                </div>
+                <div class="connection">
+                    <span class="status-dot"></span>
+                    <span>API Connected</span>
+                </div>
+            </header>
+
+            <section class="calculator-layout">
+                <div class="calculator-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">LEX & YACC ENGINE</span>
+                            <h2>Expression Calculator</h2>
+                        </div>
+                        <span class="engine-tag">C / FLEX / BISON</span>
+                    </div>
+
+                    <div class="display">
+                        <label for="expression">EXPRESSION</label>
+                        <input id="expression" type="text"
+                               placeholder="Enter an expression..."
+                               autocomplete="off" spellcheck="false">
+                        <div class="result-area">
+                            <span>RESULT</span>
+                            <strong id="result">0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="keypad" id="keypad">
+                        <button class="key utility" data-action="clear">AC</button>
+                        <button class="key utility" data-value="(">(</button>
+                        <button class="key utility" data-value=")">)</button>
+                        <button class="key operator" data-value="/">÷</button>
+
+                        <button class="key" data-value="7">7</button>
+                        <button class="key" data-value="8">8</button>
+                        <button class="key" data-value="9">9</button>
+                        <button class="key operator" data-value="*">×</button>
+
+                        <button class="key" data-value="4">4</button>
+                        <button class="key" data-value="5">5</button>
+                        <button class="key" data-value="6">6</button>
+                        <button class="key operator" data-value="-">−</button>
+
+                        <button class="key" data-value="1">1</button>
+                        <button class="key" data-value="2">2</button>
+                        <button class="key" data-value="3">3</button>
+                        <button class="key operator" data-value="+">+</button>
+
+                        <button class="key utility" data-action="backspace">⌫</button>
+                        <button class="key" data-value="0">0</button>
+                        <button class="key" data-value=".">.</button>
+                        <button class="key equals" data-action="calculate">=</button>
+                    </div>
+
+                    <p class="keyboard-hint">
+                        Press Enter to calculate · Esc to clear
+                    </p>
+                </div>
+
+                <aside class="info-panel">
+                    <div class="info-card">
+                        <span class="eyebrow">ENGINE STATUS</span>
+                        <div class="engine-status">
+                            <span class="status-dot"></span>
+                            <strong>Backend Powered</strong>
+                        </div>
+                        <p>Every calculation is processed by the actual Lex & Yacc C engine.</p>
+                    </div>
+
+                    <div class="info-card" id="history">
+                        <span class="eyebrow">RECENT HISTORY</span>
+                        <div id="history-list" class="history-list">
+                            <p class="empty-history">Your calculations will appear here.</p>
+                        </div>
+                        <button id="clear-history" class="clear-history">Clear history</button>
+                    </div>
+
+                    <div class="info-card features-card">
+                        <span class="eyebrow">SUPPORTED OPERATIONS</span>
+                        <p>＋ Addition</p>
+                        <p>− Subtraction</p>
+                        <p>× Multiplication</p>
+                        <p>÷ Division</p>
+                        <p>( ) Parentheses</p>
+                    </div>
+                </aside>
+            </section>
+
+            <footer>
+                <span>LexYacc Calculator</span>
+                <span>Powered by C · Flex · Bison</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
