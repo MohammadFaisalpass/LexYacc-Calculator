@@ -174,7 +174,89 @@
                 </aside>
             </section>
 
-            <footer>
+            
+            <section class="tools-section" id="tools">
+                <div class="tools-heading">
+                    <div><span class="eyebrow">EVERYDAY CALCULATION SUITE</span><h2>Smart Tools</h2></div>
+                    <span class="tools-count">6 MODULES · INSTANT RESULTS</span>
+                </div>
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">♥</span><div><h3>BMI Calculator</h3><p>Body mass index estimate</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Weight (kg)<input id="bmi-weight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68"></label>
+                            <label>Height (cm)<input id="bmi-height" type="number" min="50" max="270" step="0.1" placeholder="e.g. 170"></label>
+                        </div>
+                        <button class="tool-button" id="bmi-calculate">Calculate BMI</button>
+                        <div class="tool-result" id="bmi-result" aria-live="polite">Enter your measurements to begin.</div>
+                        <p class="tool-note">Adult screening estimate only; not a medical diagnosis.</p>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">⇄</span><div><h3>Unit Converter</h3><p>Convert common measurement units</p></div></div>
+                        <div class="tool-fields">
+                            <label>Category<select id="convert-category"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option><option value="area">Area</option><option value="volume">Volume</option><option value="speed">Speed</option><option value="time">Time</option><option value="data">Digital storage</option></select></label>
+                            <div class="two-cols">
+                                <label>From<select id="convert-from"></select></label>
+                                <label>To<select id="convert-to"></select></label>
+                            </div>
+                            <label>Value<input id="convert-value" type="number" step="any" placeholder="Enter value"></label>
+                        </div>
+                        <div class="tool-result" id="convert-result" aria-live="polite">Your converted value will appear here.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">▣</span><div><h3>Age & Date Calculator</h3><p>Calculate exact age on a selected date</p></div></div>
+                        <div class="tool-fields">
+                            <label>Date of birth<input id="age-birth" type="date"></label>
+                            <label>Calculate age on<input id="age-target" type="date"></label>
+                        </div>
+                        <button class="tool-button" id="age-calculate">Calculate Age</button>
+                        <div class="tool-result" id="age-result" aria-live="polite">Choose your dates to calculate age.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">৳</span><div><h3>Discount Calculator</h3><p>Final price and money saved</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Original price<input id="finance-price" type="number" min="0" step="any" placeholder="e.g. 2500"></label>
+                            <label>Discount (%)<input id="finance-discount" type="number" min="0" max="100" step="any" placeholder="e.g. 15"></label>
+                        </div>
+                        <button class="tool-button" id="finance-calculate">Calculate Discount</button>
+                        <div class="tool-result" id="finance-result" aria-live="polite">Enter price and discount rate.</div>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">⚕</span><div><h3>BMR & Daily Calories</h3><p>Estimated energy needs (Mifflin–St Jeor)</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Weight (kg)<input id="bmr-weight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68"></label>
+                            <label>Height (cm)<input id="bmr-height" type="number" min="50" max="270" step="0.1" placeholder="e.g. 170"></label>
+                            <label>Age (years)<input id="bmr-age" type="number" min="18" max="100" step="1" placeholder="e.g. 22"></label>
+                            <label>Formula setting<select id="bmr-sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+                        </div>
+                        <label class="activity-label">Activity level
+                            <select id="bmr-activity" class="activity-select">
+                                <option value="1.2">Sedentary — little/no exercise</option>
+                                <option value="1.375">Light — 1–3 days/week</option>
+                                <option value="1.55">Moderate — 3–5 days/week</option>
+                                <option value="1.725">Active — 6–7 days/week</option>
+                                <option value="1.9">Very active — intense physical work</option>
+                            </select>
+                        </label>
+                        <button class="tool-button" id="bmr-calculate">Estimate Daily Calories</button>
+                        <div class="tool-result" id="bmr-result" aria-live="polite">Enter your details for an estimate.</div>
+                        <p class="tool-note">Adult estimate only. Not a medical or dietary prescription.</p>
+                    </article>
+                    <article class="tool-card">
+                        <div class="tool-title"><span class="tool-icon">▤</span><div><h3>Loan EMI Calculator</h3><p>Monthly installment and total interest</p></div></div>
+                        <div class="tool-fields two-cols">
+                            <label>Loan amount (৳)<input id="emi-principal" type="number" min="1" step="any" placeholder="e.g. 500000"></label>
+                            <label>Annual interest (%)<input id="emi-rate" type="number" min="0" max="100" step="any" placeholder="e.g. 9"></label>
+                            <label>Loan term (years)<input id="emi-years" type="number" min="0.1" max="100" step="any" placeholder="e.g. 5"></label>
+                        </div>
+                        <button class="tool-button" id="emi-calculate">Calculate EMI</button>
+                        <div class="tool-result" id="emi-result" aria-live="polite">Enter loan details to calculate EMI.</div>
+                        <p class="tool-note">Estimate excludes fees, insurance and lender-specific charges.</p>
+                    </article>
+                </div>
+            </section>
+
+<footer>
                 <span>LexYacc Scientific Calculator</span>
                 <span>Powered by C · Flex · Bison</span>
             </footer>
