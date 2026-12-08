@@ -171,7 +171,9 @@
         setMessage("emi-result", `Monthly EMI: ${money(emi)} · Total interest: ${money(interest)} · Total repayment: ${money(total)}`);
     }
 
-    $("bmi-calculate").addEventListener("click", calculateBMI);\n    $("bmr-calculate").addEventListener("click", calculateBMR);\n    $("emi-calculate").addEventListener("click", calculateEMI);
+    $("bmi-calculate").addEventListener("click", calculateBMI);
+    $("bmr-calculate").addEventListener("click", calculateBMR);
+    $("emi-calculate").addEventListener("click", calculateEMI);
     $("convert-category").addEventListener("change", populateUnits);
     ["convert-from", "convert-to", "convert-value"].forEach((id) => $(id).addEventListener("input", convertUnits));
     $("age-calculate").addEventListener("click", calculateAge);
