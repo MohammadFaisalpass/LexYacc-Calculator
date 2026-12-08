@@ -10,9 +10,18 @@ const clearHistoryButton = document.getElementById("clear-history");
 
 let calculationHistory = [];
 let isCalculating = false;
+let justCalculated = false;
 
 // Add a value to the expression input
 function insertValue(value) {
+    if (justCalculated) {
+        if (/[0-9.(]/.test(value)) {
+            expressionInput.value = "";
+        }
+
+        justCalculated = false;
+    }
+
     expressionInput.value += value;
     expressionInput.focus();
 }
@@ -21,12 +30,14 @@ function insertValue(value) {
 function clearCalculator() {
     expressionInput.value = "";
     resultDisplay.textContent = "0.00";
+    justCalculated = false;
     expressionInput.focus();
 }
 
 // Delete last character
 function deleteLastCharacter() {
     expressionInput.value = expressionInput.value.slice(0, -1);
+    justCalculated = false;
     expressionInput.focus();
 }
 
@@ -59,7 +70,7 @@ function escapeHTML(value) {
     })[character]);
 }
 
-// Send expression to the real C calculator
+// Calculate using the real Lex & Yacc C backend
 async function calculate() {
     const expression = expressionInput.value.trim();
 
@@ -93,6 +104,8 @@ async function calculate() {
         resultDisplay.textContent = output;
 
         if (output.startsWith("Result:")) {
+            justCalculated = true;
+
             const result = output.replace("Result:", "").trim();
 
             calculationHistory.unshift({
@@ -102,11 +115,14 @@ async function calculate() {
 
             calculationHistory = calculationHistory.slice(0, 10);
             renderHistory();
+        } else {
+            justCalculated = false;
         }
 
     } catch (error) {
         console.error("Calculator API Error:", error);
         resultDisplay.textContent = "API connection error";
+        justCalculated = false;
     } finally {
         isCalculating = false;
     }
@@ -137,10 +153,20 @@ expressionInput.addEventListener("keydown", event => {
     if (event.key === "Enter") {
         event.preventDefault();
         calculate();
+        return;
     }
 
     if (event.key === "Escape") {
         clearCalculator();
+        return;
+    }
+
+    if (justCalculated && event.key.length === 1) {
+        if (/[0-9.(]/.test(event.key)) {
+            expressionInput.value = "";
+        }
+
+        justCalculated = false;
     }
 });
 
