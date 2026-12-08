@@ -129,7 +129,7 @@
     function calculateDiscount() {
         const price = number("finance-price");
         const discount = number("finance-discount");
-        if (!Number.isFinite(price) || price < 0 || !Number.isFinite(discount) || discount < 0 || discount > 100) {
+        if ($("finance-price").value.trim() === "" || $("finance-discount").value.trim() === "" || !Number.isFinite(price) || price < 0 || !Number.isFinite(discount) || discount < 0 || discount > 100) {
             return setMessage("finance-result", "Enter a price ≥ 0 and discount between 0% and 100%.", true);
         }
         const savings = price * discount / 100;
@@ -157,7 +157,7 @@
         const principal = Number($("emi-principal").value);
         const annualRate = Number($("emi-rate").value);
         const years = Number($("emi-years").value);
-        if (!validPositive(principal) || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100 || !validPositive(years) || years > 100) {
+        if ($("emi-principal").value.trim() === "" || $("emi-rate").value.trim() === "" || $("emi-years").value.trim() === "" || !validPositive(principal) || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100 || !validPositive(years) || years > 100) {
             return setMessage("emi-result", "Enter a positive loan amount, rate from 0–100% and term up to 100 years.", true);
         }
         const months = Math.round(years * 12);
