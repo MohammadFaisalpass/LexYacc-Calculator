@@ -167,22 +167,22 @@
         }
 
         // Cardano's closed-form cubic solution, including repeated and complex roots.
-        const [a, b, c, d] = coefficients.map(value => value / coefficients[0]);
-        const p = b - a * a / 3;
-        const q = 2 * a * a * a / 27 - a * b / 3 + c;
+        const [, A, B, constant] = coefficients.map(value => value / coefficients[0]);
+        const p = B - A * A / 3;
+        const q = 2 * A * A * A / 27 - A * B / 3 + constant;
         const delta = C(q * q / 4 + p * p * p / 27);
         const sqrtDelta = complexSqrt(delta);
         const minusHalfQ = C(-q / 2);
         let u = complexCbrt(add(minusHalfQ, sqrtDelta));
         if (magnitude(u) < 1e-14) u = complexCbrt(sub(minusHalfQ, sqrtDelta));
         if (magnitude(u) < 1e-14) {
-            const root = C(-a / 3);
+            const root = C(-A / 3);
             return [root, root, root];
         }
         const v = div(C(-p / 3), u);
         const omega = C(-0.5, Math.sqrt(3) / 2);
         const omegaSquared = C(-0.5, -Math.sqrt(3) / 2);
-        const shift = C(-a / 3);
+        const shift = C(-A / 3);
         return [
             add(add(u, v), shift),
             add(add(mul(omega, u), mul(omegaSquared, v)), shift),
