@@ -728,3 +728,45 @@ footer {
 .activity-select:focus {
     border-color: rgba(56, 217, 245, 0.65);
 }
+
+
+/* Memory controls and history utilities */
+.memory-toolbar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 10px;
+}
+.memory-btn {
+    min-height: 34px;
+    border: 1px solid rgba(56, 217, 245, 0.16);
+    border-radius: 7px;
+    color: #9dc8ff;
+    background: rgba(56, 217, 245, 0.055);
+    font-size: 10px;
+    font-weight: 800;
+    transition: .18s ease;
+}
+.memory-btn:hover {
+    color: var(--cyan);
+    border-color: rgba(56, 217, 245, .55);
+    background: rgba(56, 217, 245, .12);
+}
+.history-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+.history-actions .clear-history {
+    margin-top: 0;
+}
+.history-item small {
+    color: #64758e;
+    font-size: 9px;
+}
+@media (max-width: 520px) {
+    .memory-toolbar { gap: 5px; }
+    .memory-btn { min-height: 32px; font-size: 9px; }
+}
