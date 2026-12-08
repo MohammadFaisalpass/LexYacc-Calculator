@@ -145,9 +145,17 @@
         return C((x.re * y.re + x.im * y.im) / d, (x.im * y.re - x.re * y.im) / d);
     };
     const magnitude = z => Math.hypot(z.re, z.im);
-    function polynomialValue(coefficients, z) {
-        return coefficients.slice(1).reduce((value, coefficient) => add(mul(value, z), C(coefficient)), C(coefficients[0]));
-    }
+    const complexSqrt = z => {
+        const r = magnitude(z);
+        return C(Math.sqrt(Math.max(0, (r + z.re) / 2)), Math.sign(z.im || 1) * Math.sqrt(Math.max(0, (r - z.re) / 2)));
+    };
+    const complexCbrt = z => {
+        const r = magnitude(z);
+        if (r < 1e-28) return C(0);
+        const angle = Math.atan2(z.im, z.re) / 3;
+        const root = Math.cbrt(r);
+        return C(root * Math.cos(angle), root * Math.sin(angle));
+    };
     function polynomialRoots(coefficients) {
         const degree = coefficients.length - 1;
         if (degree === 1) return [C(-coefficients[1] / coefficients[0])];
@@ -157,30 +165,29 @@
             if (d >= 0) return [C((-b + Math.sqrt(d)) / (2 * a)), C((-b - Math.sqrt(d)) / (2 * a))];
             return [C(-b / (2 * a), Math.sqrt(-d) / (2 * a)), C(-b / (2 * a), -Math.sqrt(-d) / (2 * a))];
         }
-        const normalized = coefficients.map(v => v / coefficients[0]);
-        const radius = 1 + Math.max(...normalized.slice(1).map(Math.abs));
-        let roots = Array.from({ length: degree }, (_, i) => {
-            const angle = 2 * Math.PI * (i + 0.25) / degree;
-            return C(radius * Math.cos(angle), radius * Math.sin(angle));
-        });
-        let converged = false;
-        for (let iteration = 0; iteration < 500; iteration++) {
-            let maxChange = 0;
-            const next = roots.map((root, i) => {
-                let denominator = C(1);
-                roots.forEach((other, j) => { if (i !== j) denominator = mul(denominator, sub(root, other)); });
-                const correction = div(polynomialValue(normalized, root), denominator);
-                const updated = sub(root, correction);
-                maxChange = Math.max(maxChange, magnitude(correction));
-                return updated;
-            });
-            roots = next;
-            if (maxChange < 1e-11) { converged = true; break; }
+
+        // Cardano's closed-form cubic solution, including repeated and complex roots.
+        const [a, b, c, d] = coefficients.map(value => value / coefficients[0]);
+        const p = b - a * a / 3;
+        const q = 2 * a * a * a / 27 - a * b / 3 + c;
+        const delta = C(q * q / 4 + p * p * p / 27);
+        const sqrtDelta = complexSqrt(delta);
+        const minusHalfQ = C(-q / 2);
+        let u = complexCbrt(add(minusHalfQ, sqrtDelta));
+        if (magnitude(u) < 1e-14) u = complexCbrt(sub(minusHalfQ, sqrtDelta));
+        if (magnitude(u) < 1e-14) {
+            const root = C(-a / 3);
+            return [root, root, root];
         }
-        if (!converged || roots.some(root => !Number.isFinite(root.re) || !Number.isFinite(root.im))) {
-            throw new Error("The cubic solver did not converge for these coefficients. Try another coefficient set.");
-        }
-        return roots;
+        const v = div(C(-p / 3), u);
+        const omega = C(-0.5, Math.sqrt(3) / 2);
+        const omegaSquared = C(-0.5, -Math.sqrt(3) / 2);
+        const shift = C(-a / 3);
+        return [
+            add(add(u, v), shift),
+            add(add(mul(omega, u), mul(omegaSquared, v)), shift),
+            add(add(mul(omegaSquared, u), mul(omega, v)), shift)
+        ];
     }
     function solvePolynomial() {
         try {
