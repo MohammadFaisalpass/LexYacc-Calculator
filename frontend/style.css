@@ -556,3 +556,151 @@ footer {
         text-align: center;
     }
 }
+
+
+/* Smart Tools dashboard */
+.tools-section {
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(18, 31, 51, 0.82), rgba(12, 22, 38, 0.82));
+}
+.tools-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.tools-heading h2 {
+    margin-top: 7px;
+    font: 600 22px 'Space Grotesk', sans-serif;
+}
+.tools-count {
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+.tool-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(7, 15, 28, 0.72);
+}
+.tool-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+.tool-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--cyan);
+    background: rgba(56, 217, 245, 0.1);
+    font-size: 20px;
+}
+.tool-title h3 {
+    font: 600 15px 'Space Grotesk', sans-serif;
+}
+.tool-title p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+.tool-fields {
+    display: grid;
+    gap: 12px;
+}
+.tool-fields.two-cols, .two-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.tool-fields label {
+    display: grid;
+    gap: 7px;
+    color: #9aabc2;
+    font-size: 10px;
+    font-weight: 600;
+}
+.tool-fields input, .tool-fields select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 10px;
+    color: #e8f1fc;
+    outline: none;
+    border: 1px solid rgba(140, 160, 190, 0.18);
+    border-radius: 7px;
+    background: #101e32;
+    font-size: 12px;
+}
+.tool-fields input:focus, .tool-fields select:focus {
+    border-color: rgba(56, 217, 245, 0.65);
+    box-shadow: 0 0 0 3px rgba(56, 217, 245, 0.08);
+}
+.tool-fields select option {
+    color: #e8f1fc;
+    background: #101e32;
+}
+.tool-button {
+    width: 100%;
+    min-height: 39px;
+    margin-top: 13px;
+    border: 0;
+    border-radius: 7px;
+    color: #07111e;
+    background: linear-gradient(110deg, var(--cyan), #6d9cff);
+    font-size: 11px;
+    font-weight: 800;
+    transition: filter .2s, transform .2s;
+}
+.tool-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+.tool-result {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid rgba(56, 217, 245, 0.15);
+    border-radius: 8px;
+    color: var(--cyan);
+    background: rgba(56, 217, 245, 0.055);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.tool-result.is-error {
+    color: #ff9b9b;
+    border-color: rgba(255, 110, 110, 0.2);
+    background: rgba(255, 110, 110, 0.06);
+}
+.tool-note {
+    margin-top: 9px;
+    color: #71839d;
+    font-size: 9px;
+    line-height: 1.5;
+}
+@media (max-width: 850px) {
+    .tools-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+    .tools-section { padding: 14px; }
+    .tools-heading { align-items: flex-start; flex-direction: column; }
+    .tool-card { padding: 14px; }
+    .tool-fields.two-cols, .two-cols { grid-template-columns: 1fr; }
+}
